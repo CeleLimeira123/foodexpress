@@ -1,0 +1,2 @@
+import {Navigate,Outlet} from 'react-router-dom';import {useAuth} from '../context/AuthContext';import type {Rol} from '../types/auth';
+export default function ProtectedRoute({role}:{role:Rol}){const {user,loading}=useAuth();if(loading)return <p role="status">Verificando sesión…</p>;if(!user)return <Navigate to="/login" replace/>;return user.rol===role?<Outlet/>:<Navigate to="/unauthorized" replace/>;}
