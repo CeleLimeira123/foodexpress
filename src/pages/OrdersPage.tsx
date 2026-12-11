@@ -1,4 +1,4 @@
-﻿import {useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import type {Pedido} from '../types/pedido';
 import {getPedidos,savePedido,deletePedido} from '../services/pedidoService';
 import type {PedidoInput} from '../services/pedidoService';
@@ -106,27 +106,6 @@ export default function OrdersPage({admin}:{admin:boolean}){
     {titulo:'Ventas entregadas', valor:'Bs '+ventas.toFixed(2)},
   ];
 
-  function exportar(){
-    const escape=(v:unknown)=>{
-      const s=String(v??'');
-      const safe=/^[=+@\-\t\r\n]/.test(s) ? "'"+s : s;
-      return '"'+safe.replace(/"/g,'""')+'"';
-    };
-
-    const rows = [
-      ['ID','Cliente','Telefono','Direccion','Producto','Cantidad','Total','Estado','Fecha'],
-      ...visible.map(p=>[p.id,p.cliente,p.telefono,p.direccion,p.producto,p.cantidad,p.total,p.estado,p.fecha])
-    ];
-
-    const csv = rows.map(r=>r.map(escape).join(';')).join('\r\n');
-    const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'foodexpress-pedidos.csv';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  }
 
   return (
     <div className="food-dashboard">
@@ -170,7 +149,7 @@ export default function OrdersPage({admin}:{admin:boolean}){
           </div>
           <div className="actions">
             <button className="secondary" onClick={refresh}>Actualizar</button>
-            {admin && <button onClick={exportar}>Exportar CSV</button>}
+            
           </div>
         </div>
 
