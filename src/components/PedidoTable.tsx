@@ -1,12 +1,12 @@
-﻿import type {Pedido} from '../types/pedido';
+import type {Pedido} from '../types/pedido';
 
-import hamburguesa from '../imagen/hamburguesa.jpg';
-import pizza from '../imagen/pizza.jpg';
+import hamburguesa from '../imagen/hamburguesa.webp';
+import pizza from '../imagen/pizza.webp';
 import pollo from '../imagen/pollo.jpg';
-import papas from '../imagen/papas.jpg';
-import bebidas from '../imagen/bebidas.jpg';
-import postre from '../imagen/postre.jpg';
-import delivery from '../imagen/delivery.jpg';
+import papas from '../imagen/papas.webp';
+import bebidas from '../imagen/bebidas.webp';
+import postre from '../imagen/postre.webp';
+import delivery from '../imagen/delivery.webp';
 
 function foto(producto:string){
   const p=producto.toLowerCase();

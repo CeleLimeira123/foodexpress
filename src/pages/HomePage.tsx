@@ -1,15 +1,16 @@
-﻿import { Link } from 'react-router-dom';
+
+import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 
 import banner from '../imagen/banner.jpg';
-import hamburguesa from '../imagen/hamburguesa.jpg';
-import pizza from '../imagen/pizza.jpg';
+import hamburguesa from '../imagen/hamburguesa.webp';
+import pizza from '../imagen/pizza.webp';
 import pollo from '../imagen/pollo.jpg';
-import papas from '../imagen/papas.jpg';
-import bebidas from '../imagen/bebidas.jpg';
-import postre from '../imagen/postre.jpg';
-import restaurante from '../imagen/restaurante.jpg';
-import delivery from '../imagen/delivery.jpg';
+import papas from '../imagen/papas.webp';
+import bebidas from '../imagen/bebidas.webp';
+import postre from '../imagen/postre.webp';
+import restaurante from '../imagen/restaurante.webp';
+import delivery from '../imagen/delivery.webp';
 
 const menu = [
   {nombre:'Hamburguesa artesanal', precio:35, foto:hamburguesa, descripcion:'Carne jugosa, queso y vegetales frescos.'},
@@ -21,6 +22,7 @@ const menu = [
 ];
 
 export default function HomePage(){
+  
   return (
     <>
       <SEO title="Restaurante y Delivery"
